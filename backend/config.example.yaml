@@ -1,0 +1,11 @@
+# Robot Log Analyzer 配置模板
+# 复制此文件为 config.yaml 并填入实际值
+deepseek:
+  api_key: "your-deepseek-api-key"
+  model: "deepseek-chat"
+  max_tokens: 2000
+  temperature: 0.3
+
+rules_dir: "rules"
+upload_dir: "uploads"
+max_upload_mb: 100

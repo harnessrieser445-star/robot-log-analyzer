@@ -1,0 +1,142 @@
+# ROS 机器人专用规则
+rules:
+  # ===== CRITICAL =====
+  - name: ros_master_lost
+    pattern: "(?i)(master.*lost|cannot contact.*master|roscore.*died|ROS_MASTER)"
+    description: "ROS Master 连接丢失"
+    severity: critical
+    category: ros
+
+  - name: tf_error
+    pattern: "(?i)(TF.*error|transform.*timeout|could not find transform|lookupTransform.*failed|extrapolation)"
+    description: "TF 坐标变换错误"
+    severity: critical
+    category: tf
+
+  - name: localization_lost
+    pattern: "(?i)(localization.*lost|amcl.*failed|pose.*lost|robot.*lost|unable to localize)"
+    description: "定位丢失"
+    severity: critical
+    category: navigation
+
+  - name: lidar_error
+    pattern: "(?i)(lidar.*error|laser.*error|scan.*timeout|no scan data|sensor.*disconnect)"
+    description: "激光雷达故障"
+    severity: critical
+    category: sensor
+
+  - name: motor_error
+    pattern: "(?i)(motor.*fault|motor.*error|motor.*overheat|motor.*stall|joint.*error|actuator.*fail)"
+    description: "电机/关节故障"
+    severity: critical
+    category: hardware
+
+  - name: camera_error
+    pattern: "(?i)(camera.*error|camera.*fail|camera.*timeout|no image|video.*device.*not|usb_cam.*error)"
+    description: "相机故障"
+    severity: critical
+    category: sensor
+
+  - name: imu_error
+    pattern: "(?i)(IMU.*error|imu.*fail|imu.*timeout|gyro.*error|accelerometer.*error)"
+    description: "IMU 传感器故障"
+    severity: critical
+    category: sensor
+
+  - name: battery_critical
+    pattern: "(?i)(battery.*critical|battery.*low.*[0-5]%|voltage.*critical|shutdown.*battery)"
+    description: "电池电量严重不足"
+    severity: critical
+    category: hardware
+
+  - name: odometry_error
+    pattern: "(?i)(odom.*error|odometry.*lost|wheel.*slip|encoder.*error|odom.*jump)"
+    description: "里程计异常"
+    severity: critical
+    category: navigation
+
+  # ===== WARNING =====
+  - name: planner_fail
+    pattern: "(?i)(planner.*fail|path.*not found|no path|global_planner.*abort|navfn.*fail)"
+    description: "路径规划失败"
+    severity: warning
+    category: navigation
+
+  - name: control_timeout
+    pattern: "(?i)(control.*timeout|cmd_vel.*timeout|controller.*lag|control loop.*slow)"
+    description: "控制指令超时"
+    severity: warning
+    category: control
+
+  - name: sensor_noise
+    pattern: "(?i)(noise.*high|outlier.*detect|reading.*invalid|sensor.*noise)"
+    description: "传感器数据异常/噪声"
+    severity: warning
+    category: sensor
+
+  - name: map_error
+    pattern: "(?i)(map.*error|map.*fail|map.*outdated|costmap.*error|map_server.*fail)"
+    description: "地图加载/更新异常"
+    severity: warning
+    category: navigation
+
+  - name: topic_drop
+    pattern: "(?i)(topic.*drop|message.*drop|subscriber.*drop|queue.*full)"
+    description: "Topic 消息丢失"
+    severity: warning
+    category: ros
+
+  - name: node_crash
+    pattern: "(?i)(node.*crash|node.*died|process.*died|segfault|core dump)"
+    description: "节点崩溃"
+    severity: warning
+    category: ros
+
+  - name: param_error
+    pattern: "(?i)(param.*not found|parameter.*missing|param.*error|rosparam.*fail)"
+    description: "参数缺失/错误"
+    severity: warning
+    category: ros
+
+  - name: memory_warn
+    pattern: "(?i)(memory.*high|heap.*large|swap.*used|RAM.*[89][0-9]%)"
+    description: "内存使用过高"
+    severity: warning
+    category: resource
+
+  - name: connection_reset
+    pattern: "(?i)(connection.*reset|disconnect|link.*down|network.*unreachable)"
+    description: "网络连接中断"
+    severity: warning
+    category: network
+
+  # ===== INFO =====
+  - name: robot_started
+    pattern: "(?i)(robot.*start|bringup.*complete|launch.*success|system.*ready)"
+    description: "机器人启动"
+    severity: info
+    category: system
+
+  - name: node_started
+    pattern: "(?i)(node.*start|started.*node|spawned|initialized)"
+    description: "节点启动"
+    severity: info
+    category: ros
+
+  - name: localization_ok
+    pattern: "(?i)(localization.*ok|amcl.*initialized|pose.*received|localized successfully)"
+    description: "定位正常"
+    severity: info
+    category: navigation
+
+  - name: goal_reached
+    pattern: "(?i)(goal.*reached|goal.*success|arrived.*goal|navigation.*complete)"
+    description: "目标到达"
+    severity: info
+    category: navigation
+
+  - name: sensor_ok
+    pattern: "(?i)(sensor.*ok|lidar.*connected|camera.*ready|imu.*calibrated)"
+    description: "传感器就绪"
+    severity: info
+    category: sensor

@@ -1,0 +1,97 @@
+# 默认规则集 — 通用服务器日志
+# severity: critical / warning / info
+# 每个规则: pattern (正则), description, severity, category
+
+rules:
+  # ===== CRITICAL =====
+  - pattern: "(?i)(panic|fatal|kernel panic)"
+    description: "系统/内核崩溃"
+    severity: critical
+    category: system
+
+  - pattern: "(?i)(out of memory|OOM killer|memory exhausted)"
+    description: "内存耗尽"
+    severity: critical
+    category: resource
+
+  - pattern: "(?i)(disk full|no space left|out of disk)"
+    description: "磁盘空间耗尽"
+    severity: critical
+    category: resource
+
+  - pattern: "(?i)(segmentation fault|segfault|SIGSEGV)"
+    description: "段错误/程序崩溃"
+    severity: critical
+    category: application
+
+  - pattern: "(?i)(connection refused.*database|database.*connection refused|cannot connect.*db)"
+    description: "数据库连接失败"
+    severity: critical
+    category: database
+
+  - pattern: "(?i)(unauthorized access|authentication failure.*root|sudo.*failed)"
+    description: "未授权访问/认证失败"
+    severity: critical
+    category: security
+
+  # ===== WARNING =====
+  - pattern: "(?i)(timeout|timed out|connection timeout)"
+    description: "超时"
+    severity: warning
+    category: network
+
+  - pattern: "(?i)(permission denied|access denied|403|401)"
+    description: "权限/访问拒绝"
+    severity: warning
+    category: security
+
+  - pattern: "(?i)(retry|retrying|attempt.*failed.*retry)"
+    description: "重试操作"
+    severity: warning
+    category: application
+
+  - pattern: "(?i)(high memory usage|high cpu|load average.*[0-9]{2,})"
+    description: "资源使用过高"
+    severity: warning
+    category: resource
+
+  - pattern: "(?i)(SSL.*error|certificate.*expired|TLS.*error)"
+    description: "SSL/TLS 证书问题"
+    severity: warning
+    category: security
+
+  - pattern: "(?i)(slow query|query.*took.*[0-9]{4,})"
+    description: "慢查询"
+    severity: warning
+    category: database
+
+  - pattern: "(?i)(connection reset|connection closed.*unexpected|broken pipe)"
+    description: "连接异常断开"
+    severity: warning
+    category: network
+
+  - pattern: "(?i)(deprecated|deprecation)"
+    description: "使用已弃用功能"
+    severity: warning
+    category: application
+
+  # ===== INFO =====
+  - pattern: "(?i)(started|service.*start|server.*listening)"
+    description: "服务启动"
+    severity: info
+    category: system
+
+  - pattern: "(?i)(stopped|shutdown|graceful.*stop)"
+    description: "服务停止"
+    severity: info
+    category: system
+
+  - pattern: "(?i)(restart|reload|config.*reload)"
+    description: "服务重启/重载"
+    severity: info
+    category: system
+
+  - pattern: "(?i)(connection.*established|new.*connection.*from)"
+    description: "新连接建立"
+    severity: info
+    category: network
